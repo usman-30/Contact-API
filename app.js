@@ -1,30 +1,25 @@
-const express = require("express");
-const app = express();
-const mongoose = require("mongoose");
-const bodyParser = require("body-parser");
-const userRoute = require("./routes/user");
-const contactRoute = require("./routes/contact");
+const express = require('express')
+const app = express()
+const mongoose = require('mongoose');
+const bodyParser = require('body-parser');
+const userRoute = require('./routes/user')
+const contactRoute = require('./routes/contact')
 
-mongoose
-  .connect(
-    "mongodb+srv://Usman:usman123@sbs.0hx8nbb.mongodb.net/?appName=SBS",
-  )
-  .then((res) => {
-    console.log("connected to database");
-  })
-  .catch((err) => {
-    console.log(err);
-  });
 
-app.use(bodyParser.json());
+mongoose.connect('mongodb+srv://Usman:usman123@sbs.0hx8nbb.mongodb.net/testdb?retryWrites=true&w=majority&appName=SBS')
+.then(res=>{console.log("connected to database")})
+.catch(err=>{console.log(err)})
 
-app.use("/user", userRoute);
-app.use("/contact", contactRoute);
+app.use(bodyParser.json())
 
-app.use("*", (req, res) => {
-  res.status(404).json({
-    msg: "bad request",
-  });
-});
+app.use('/user',userRoute)
+app.use('/contact',contactRoute)
 
-module.exports = app;
+
+app.use('*',(req,res)=>{
+    res.status(404).json({
+        msg:'bad request'
+    })
+})
+
+module.exports = app
