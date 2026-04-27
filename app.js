@@ -7,7 +7,7 @@ const contactRoute = require("./routes/contact");
 
 mongoose
   .connect(
-    "mongodb+srv://Admin:admin%40123@sbs.0hx8nbb.mongodb.net/?appName=SBS",
+    "mongodb+srv://Usman:usman123@sbs.0hx8nbb.mongodb.net/?appName=SBS",
   )
   .then((res) => {
     console.log("connected to database");
